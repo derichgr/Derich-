@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParcelPilot — Delivery management</title>
+<style>
+:root{--navy:#10213d;--blue:#3478f6;--ink:#17243a;--muted:#718096;--line:#e7edf5;--bg:#f5f7fb;--green:#16845b;--orange:#b66a16}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:var(--bg);color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 30px}.logo{width:39px;height:39px;border-radius:12px;background:#3478f6;display:grid;place-items:center;font-size:21px}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:#a9bbd6;font-size:10px;letter-spacing:1.4px;margin-top:3px}
+.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8298b8;padding:12px 12px 8px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;color:#c6d2e3;text-decoration:none;border-radius:9px;font-size:13px}.nav a.active,.nav a:hover{background:#203b64;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #29405f;padding:17px 10px 0;color:#a9bbd6;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.profile{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e7efff;color:#275fc2;display:grid;place-items:center;font-weight:700}
+.content{max-width:1440px;margin:auto;padding:30px 34px 48px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:25px}.heading h1{font-size:25px;margin:0 0 6px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:650;font-size:12px;cursor:pointer;box-shadow:0 4px 10px #3478f626}.btn:hover{background:#2468e7}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:13px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:9px;background:#edf3ff;color:#3478f6;display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:25px;margin:12px 0 4px;letter-spacing:-.7px}.trend{font-size:10px;color:var(--green)}.subtle{color:var(--muted);font-size:10px}
+.panel{padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head h2{font-size:15px;margin:0}.panel-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:18px}.toolbar{display:flex;gap:9px;margin-bottom:14px}.search{flex:1;min-width:100px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;outline:none}.search:focus{border-color:#8bb0ff}.filter{border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;font-size:11px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:11px;text-align:left}th{font-weight:600;color:var(--muted);padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:14px 9px;border-bottom:1px solid #f0f3f8;white-space:nowrap}tr:last-child td{border-bottom:0}.orderid{font-weight:700;color:#285eb9}.customer{font-weight:600}.muted{color:var(--muted);font-size:10px;margin-top:3px}.pill{display:inline-block;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:650}.delivered{background:#e8f7f0;color:#16845b}.transit{background:#edf3ff;color:#2865c7}.processing{background:#fff4e5;color:#a66312}.returned{background:#fceeee;color:#b54747}
+.activity{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f8}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#3478f6;margin-top:4px;flex-shrink:0}.activity b{font-size:11px}.activity p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}.activity time{display:block;color:#9aa6b6;font-size:9px;margin-top:4px}
+.tip{margin-top:17px;background:#eff5ff;border:1px solid #dce8ff;border-radius:11px;padding:14px}.tip b{font-size:11px;color:#2459ad}.tip p{font-size:10px;line-height:1.5;color:#5f7190;margin:6px 0 0}
+.footer{text-align:center;color:#9aa6b6;font-size:10px;padding:25px 0 0}
+.modal-back{position:fixed;inset:0;background:#0c1b32a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal{background:#fff;border-radius:15px;padding:23px;width:min(440px,100%);box-shadow:0 20px 60px #0003}.modal h2{font-size:18px;margin:0 0 5px}.modal p{font-size:11px;color:var(--muted);margin:0 0 18px}.field{display:block;margin:12px 0}.field span{display:block;font-size:11px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:950px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:24px 20px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px 14px}.brand{padding:0 4px 10px}.navlabel,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav a{white-space:nowrap;padding:9px 10px;font-size:11px}.topbar{height:55px;padding:0 16px}.content{padding:22px 14px}.heading{align-items:flex-start}.heading h1{font-size:22px}.heading .btn{padding:10px;font-size:11px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat-top{font-size:10px}.grid{gap:12px}.panel{padding:14px}.table-wrap{overflow-x:auto}table{min-width:580px}.profile span{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">▣</div><div><strong>ParcelPilot</strong><small>DELIVERY CONTROL</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <a href="#" class="active"><span class="ico">▦</span>Overview</a>
+    <a href="#orders"><span class="ico">▤</span>Orders</a>
+    <a href="#tracking"><span class="ico">⌖</span>Tracking</a>
+    <a href="#returns"><span class="ico">↩</span>Returns</a>
+    <a href="#analytics"><span class="ico">▥</span>Analytics</a>
+  </nav>
+  <div class="navlabel">Manage</div>
+  <nav class="nav">
+    <a href="#customers"><span class="ico">♙</span>Customers</a>
+    <a href="#settings"><span class="ico">⚙</span>Settings</a>
+  </nav>
+  <div class="side-bottom">SOUTH AFRICA • DEMO WORKSPACE<br>ParcelPilot prototype · Sample data only</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Overview</b></div><div class="profile"><span>Demo workspace</span><div class="avatar">PP</div></div></header>
+  <section class="content">
+    <div class="heading"><div><h1>Good day, welcome back 👋</h1><p>Here's what's happening with your deliveries today.</p></div><button class="btn" id="openModal">＋ Add order</button></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top">Total orders <span class="stat-icon">▤</span></div><strong id="total">248</strong><span class="trend">↑ 12.8% <span class="subtle">vs last month</span></span></div>
+      <div class="stat"><div class="stat-top">In transit <span class="stat-icon">🚚</span></div><strong id="inTransit">36</strong><span class="subtle">Currently on the way</span></div>
+      <div class="stat"><div class="stat-top">Delivered <span class="stat-icon">✓</span></div><strong id="delivered">198</strong><span class="subtle">Successfully completed</span></div>
+      <div class="stat"><div class="stat-top">Needs attention <span class="stat-icon">!</span></div><strong id="attention">14</strong><span class="subtle">Review these orders</span></div>
+    </div>
+    <div class="grid">
+      <section class="panel" id="orders">
+        <div class="panel-head"><h2>Recent orders</h2><span>Demo data · South Africa</span></div>
+        <div class="toolbar"><input class="search" id="search" placeholder="Search order or customer…"><select class="filter" id="statusFilter"><option value="All">All statuses</option><option>Processing</option><option>In transit</option><option>Delivered</option><option>Returned</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DESTINATION</th><th>STATUS</th><th>AMOUNT</th></tr></thead><tbody id="ordersBody">
+        <tr><td class="orderid">#PP-1048</td><td><span class="customer">Ava Williams</span><div class="muted">Today, 10:42</div></td><td>Cape Town</td><td><span class="pill transit">In transit</span></td><td>R 899.00</td></tr>
+        <tr><td class="orderid">#PP-1047</td><td><span class="customer">Liam Jacobs</span><div class="muted">Today, 09:18</div></td><td>Johannesburg</td><td><span class="pill delivered">Delivered</span></td><td>R 1,250.00</td></tr>
+        <tr><td class="orderid">#PP-1046</td><td><span class="customer">Mia Daniels</span><div class="muted">Yesterday</div></td><td>Durban</td><td><span class="pill processing">Processing</span></td><td>R 450.00</td></tr>
+        <tr><td class="orderid">#PP-1045</td><td><span class="customer">Noah Smith</span><div class="muted">Yesterday</div></td><td>Stellenbosch</td><td><span class="pill delivered">Delivered</span></td><td>R 2,100.00</td></tr>
+        <tr><td class="orderid">#PP-1044</td><td><span class="customer">Olivia Brown</span><div class="muted">22 Nov</div></td><td>Port Elizabeth</td><td><span class="pill returned">Returned</span></td><td>R 699.00</td></tr>
+        </tbody></table></div>
+      </section>
+      <aside>
+        <section class="panel" id="tracking"><div class="panel-head"><h2>Recent activity</h2><span>Latest updates</span></div>
+          <div class="activity"><span class="dot"></span><div><b>Order PP-1047 delivered</b><p>Liam Jacobs · Johannesburg</p><time>18 minutes ago</time></div></div>
+          <div class="activity"><span class="dot"></span><div><b>Order PP-1048 is in transit</b><p>Ava Williams · Cape Town</p><time>42 minutes ago</time></div></div>
+          <div class="activity"><span class="dot"></span><div><b>New order received</b><p>Mia Daniels · Durban</p><time>Yesterday</time></div></div>
+          <div class="activity"><span class="dot"></span><div><b>Return requested</b><p>Olivia Brown · Gqeberha</p><time>Yesterday</time></div></div>
+        </section>
+        <div class="tip"><b>✦ A smarter way to ship</b><p>ParcelPilot brings orders, delivery updates and returns into one simple workspace. Connect real delivery partners in a future release.</p></div>
+      </aside>
+    </div>
+    <div class="footer">ParcelPilot © 2026 · Prototype dashboard · All names, orders and figures are fictional sample data.</div>
+  </section>
+</main>
+</div>
+<div class="modal-back" id="modal">
+ <div class="modal"><h2>Add a demo order</h2><p>Create a sample order to test the dashboard. This does not book a real delivery.</p>
+  <label class="field"><span>Customer name</span><input id="customerInput" placeholder="e.g. Sam Taylor"></label>
+  <label class="field"><span>Destination city</span><input id="cityInput" placeholder="e.g. Cape Town"></label>
+  <label class="field"><span>Order amount (R)</span><input id="amountInput" type="number" min="0" placeholder="850"></label>
+  <label class="field"><span>Status</span><select id="newStatus"><option>Processing</option><option>In transit</option></select></label>
+  <div class="modal-actions"><button class="btn secondary" id="closeModal">Cancel</button><button class="btn" id="saveOrder">Save demo order</button></div>
+ </div>
+</div>
+<script>
+const modal=document.getElementById('modal');
+document.getElementById('openModal').onclick=()=>modal.style.display='flex';
+document.getElementById('closeModal').onclick=()=>modal.style.display='none';
+modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+document.getElementById('saveOrder').onclick=()=>{
+ const name=document.getElementById('customerInput').value.trim(),city=document.getElementById('cityInput').value.trim(),amount=Number(document.getElementById('amountInput').value),status=document.getElementById('newStatus').value;
+ if(!name||!city||!amount||amount<0){alert('Please enter a customer, city and valid amount.');return}
+ const body=document.getElementById('ordersBody'),id=1049+body.children.length-5;
+ const tr=document.createElement('tr');
+ const cls=status==='In transit'?'transit':'processing';
+ tr.innerHTML=`<td class="orderid">#PP-${id}</td><td><span class="customer"></span><div class="muted">Just now</div></td><td></td><td><span class="pill ${cls}">${status}</span></td><td></td>`;
+ tr.children[1].querySelector('.customer').textContent=name;tr.children[2].textContent=city;tr.children[4].textContent='R '+amount.toLocaleString('en-ZA',{minimumFractionDigits:2});
+ body.prepend(tr);document.getElementById('total').textContent=Number(document.getElementById('total').textContent)+1;
+ if(status==='In transit')document.getElementById('inTransit').textContent=Number(document.getElementById('inTransit').textContent)+1;
+ else document.getElementById('attention').textContent=Number(document.getElementById('attention').textContent)+1;
+ modal.style.display='none';['customerInput','cityInput','amountInput'].forEach(id=>document.getElementById(id).value='');filterRows();
+};
+function filterRows(){const q=document.getElementById('search').value.toLowerCase(),s=document.getElementById('statusFilter').value;[...document.querySelectorAll('#ordersBody tr')].forEach(r=>{const text=r.innerText.toLowerCase();const status=r.querySelector('.pill')?.innerText||'';r.style.display=(text.includes(q)&&(s==='All'||status===s))?'':'none'})}
+document.getElementById('search').addEventListener('input',filterRows);document.getElementById('statusFilter').addEventListener('change',filterRows);
+</script>
+</body></html>
